@@ -1,0 +1,62 @@
+# omnider-go
+
+Official Go SDK for the Omnider REST API.
+
+## Requirements
+
+- Go **1.22+**
+
+## Install
+
+```bash
+go get github.com/omnider/omnider-go@latest
+```
+
+## Quick start
+
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+
+	omnider "github.com/omnider/omnider-go"
+)
+
+func main() {
+	client, err := omnider.NewClient(os.Getenv("OMNIDER_API_KEY"))
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(client.BaseURI)
+}
+```
+
+## Develop
+
+```bash
+go test ./...
+```
+
+## Package
+
+| Field | Value |
+|-------|-------|
+| Module | `github.com/omnider/omnider-go` |
+| Import | `github.com/omnider/omnider-go` |
+| License | MIT |
+
+## Contacts
+
+| Method | HTTP |
+|--------|------|
+| `contacts.list` / `List` / `list` | `GET /contacts` |
+| `contacts.find` | `GET /contacts/find` |
+| `contacts.retrieve` | `GET /contacts/:id` |
+| `contacts.create` | `POST /contacts` |
+| `contacts.capture` | `POST /contacts/capture` |
+| `contacts.update` | `PUT /contacts/:id` |
+| `contacts.upsert` | `PUT /contacts/update` |
+
+Auth: `Authorization: Bearer` + `X-API-Token`. Responses are native maps/dicts/objects.

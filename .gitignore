@@ -1,0 +1,15 @@
+bin/
+dist/
+*.exe
+*.test
+.idea/
+.vscode/
+.DS_Store
+
+# Local secrets — never commit
+.env
+.env.local
+.env.*.local
+*.pem
+*.p12
+credentials.json
