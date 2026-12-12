@@ -85,3 +85,5 @@ auth, _ := client.OAuth.CreateAuthorizationURL(omnider.AuthorizationURLParams{
 tokens, _ := client.OAuth.ExchangeCode(context.Background(), omnider.ExchangeCodeParams{ /* ... */ })
 refreshed, _ := client.OAuth.Refresh(context.Background(), omnider.RefreshParams{ /* ... */ })
 ```
+
+`campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
