@@ -22,6 +22,8 @@ type Client struct {
 	Campaigns         *Campaigns
 	Channels          *Channels
 	Appointments      *Appointments
+	Calls             *Calls
+	Messages          *Messages
 
 	http *HTTPClient
 }
@@ -81,6 +83,8 @@ func NewClient(apiKey string, opts ...Option) (*Client, error) {
 	c.Campaigns = &Campaigns{http: httpClient}
 	c.Channels = &Channels{http: httpClient}
 	c.Appointments = &Appointments{http: httpClient}
+	c.Calls = &Calls{http: httpClient}
+	c.Messages = &Messages{http: httpClient}
 	return c, nil
 }
 
