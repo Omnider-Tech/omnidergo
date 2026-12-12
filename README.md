@@ -59,6 +59,16 @@ go test ./...
 | `contacts.update` | `PUT /contacts/:id` |
 | `contacts.upsert` | `PUT /contacts/update` |
 
+## Catalog resources (GET)
+
+| Method | HTTP |
+|--------|------|
+| `Labels.List` | `GET /labels` |
+| `Departments.List` | `GET /departments` |
+| `Agents.List` | `GET /agents` |
+| `Templates.List` / `Retrieve` | `GET /templates`, `GET /templates/:id` |
+| `WhatsappTemplates.List` / `Retrieve` | `GET /whatsapp-templates`, `GET /whatsapp-templates/:id` |
+
 Auth: `Authorization: Bearer` + `X-API-Token`. Responses are native maps/dicts/objects.
 
 ## OAuth (Authorization Code + PKCE S256)

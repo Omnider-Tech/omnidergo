@@ -10,10 +10,15 @@ const DefaultBaseURI = "https://rest.omnider.com"
 
 // Client is the Omnider REST API client.
 type Client struct {
-	APIKey   string
-	BaseURI  string
-	Contacts *Contacts
-	OAuth    *OAuth
+	APIKey            string
+	BaseURI           string
+	Contacts          *Contacts
+	OAuth             *OAuth
+	Labels            *Labels
+	Departments       *Departments
+	Agents            *Agents
+	Templates         *Templates
+	WhatsappTemplates *WhatsappTemplates
 
 	http *HTTPClient
 }
@@ -65,6 +70,11 @@ func NewClient(apiKey string, opts ...Option) (*Client, error) {
 	}
 	c.Contacts = &Contacts{http: httpClient}
 	c.OAuth = &OAuth{http: httpClient}
+	c.Labels = &Labels{http: httpClient}
+	c.Departments = &Departments{http: httpClient}
+	c.Agents = &Agents{http: httpClient}
+	c.Templates = &Templates{http: httpClient}
+	c.WhatsappTemplates = &WhatsappTemplates{http: httpClient}
 	return c, nil
 }
 

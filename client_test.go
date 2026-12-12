@@ -19,6 +19,10 @@ func TestNewClient(t *testing.T) {
 	if c.OAuth == nil {
 		t.Fatal("oauth is nil")
 	}
+	if c.Labels == nil || c.Departments == nil || c.Agents == nil ||
+		c.Templates == nil || c.WhatsappTemplates == nil {
+		t.Fatal("catalog resources are nil")
+	}
 }
 
 func TestNewClientEmptyKey(t *testing.T) {
