@@ -87,3 +87,5 @@ refreshed, _ := client.OAuth.Refresh(context.Background(), omnider.RefreshParams
 ```
 
 `campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
+
+`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`.
