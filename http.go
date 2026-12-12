@@ -147,3 +147,7 @@ func (c *HTTPClient) PostPublic(ctx context.Context, path string, body any) (map
 func (c *HTTPClient) Put(ctx context.Context, path string, body any) (map[string]any, error) {
 	return c.request(ctx, http.MethodPut, path, nil, body, false)
 }
+
+func (c *HTTPClient) Patch(ctx context.Context, path string, body any) (map[string]any, error) {
+	return c.request(ctx, http.MethodPatch, path, nil, body, false)
+}

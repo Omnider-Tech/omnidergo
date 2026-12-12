@@ -21,6 +21,7 @@ type Client struct {
 	WhatsappTemplates *WhatsappTemplates
 	Campaigns         *Campaigns
 	Channels          *Channels
+	Appointments      *Appointments
 
 	http *HTTPClient
 }
@@ -79,6 +80,7 @@ func NewClient(apiKey string, opts ...Option) (*Client, error) {
 	c.WhatsappTemplates = &WhatsappTemplates{http: httpClient}
 	c.Campaigns = &Campaigns{http: httpClient}
 	c.Channels = &Channels{http: httpClient}
+	c.Appointments = &Appointments{http: httpClient}
 	return c, nil
 }
 
