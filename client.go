@@ -13,6 +13,7 @@ type Client struct {
 	APIKey   string
 	BaseURI  string
 	Contacts *Contacts
+	OAuth    *OAuth
 
 	http *HTTPClient
 }
@@ -47,11 +48,8 @@ func WithHTTPClient(hc *http.Client) Option {
 	}
 }
 
-// NewClient creates a client. apiKey must be non-empty.
+// NewClient creates a client. Empty apiKey is allowed for OAuth bootstrap.
 func NewClient(apiKey string, opts ...Option) (*Client, error) {
-	if apiKey == "" {
-		return nil, &Error{Message: "omnider: API key must not be empty"}
-	}
 	o := &clientOptions{
 		baseURI: DefaultBaseURI,
 		timeout: 30 * time.Second,
@@ -66,6 +64,7 @@ func NewClient(apiKey string, opts ...Option) (*Client, error) {
 		http:    httpClient,
 	}
 	c.Contacts = &Contacts{http: httpClient}
+	c.OAuth = &OAuth{http: httpClient}
 	return c, nil
 }
 

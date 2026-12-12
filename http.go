@@ -58,7 +58,7 @@ func buildQuery(query map[string]any) string {
 	return vals.Encode()
 }
 
-func (c *HTTPClient) request(ctx context.Context, method, path string, query map[string]any, body any) (map[string]any, error) {
+func (c *HTTPClient) request(ctx context.Context, method, path string, query map[string]any, body any, public bool) (map[string]any, error) {
 	u, err := url.Parse(c.BaseURI + "/" + strings.TrimLeft(path, "/"))
 	if err != nil {
 		return nil, &Error{Message: err.Error()}
@@ -81,8 +81,10 @@ func (c *HTTPClient) request(ctx context.Context, method, path string, query map
 		return nil, &Error{Message: err.Error()}
 	}
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("Authorization", "Bearer "+c.APIKey)
-	req.Header.Set("X-API-Token", c.APIKey)
+	if !public && c.APIKey != "" {
+		req.Header.Set("Authorization", "Bearer "+c.APIKey)
+		req.Header.Set("X-API-Token", c.APIKey)
+	}
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}
@@ -130,13 +132,18 @@ func (c *HTTPClient) request(ctx context.Context, method, path string, query map
 }
 
 func (c *HTTPClient) Get(ctx context.Context, path string, query map[string]any) (map[string]any, error) {
-	return c.request(ctx, http.MethodGet, path, query, nil)
+	return c.request(ctx, http.MethodGet, path, query, nil, false)
 }
 
 func (c *HTTPClient) Post(ctx context.Context, path string, body any) (map[string]any, error) {
-	return c.request(ctx, http.MethodPost, path, nil, body)
+	return c.request(ctx, http.MethodPost, path, nil, body, false)
+}
+
+// PostPublic POSTs without Authorization / X-API-Token (OAuth token endpoint).
+func (c *HTTPClient) PostPublic(ctx context.Context, path string, body any) (map[string]any, error) {
+	return c.request(ctx, http.MethodPost, path, nil, body, true)
 }
 
 func (c *HTTPClient) Put(ctx context.Context, path string, body any) (map[string]any, error) {
-	return c.request(ctx, http.MethodPut, path, nil, body)
+	return c.request(ctx, http.MethodPut, path, nil, body, false)
 }

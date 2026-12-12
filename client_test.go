@@ -16,10 +16,20 @@ func TestNewClient(t *testing.T) {
 	if c.Contacts == nil {
 		t.Fatal("contacts is nil")
 	}
+	if c.OAuth == nil {
+		t.Fatal("oauth is nil")
+	}
 }
 
 func TestNewClientEmptyKey(t *testing.T) {
-	if _, err := NewClient(""); err == nil {
-		t.Fatal("expected error")
+	c, err := NewClient("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.APIKey != "" {
+		t.Fatalf("api key = %q", c.APIKey)
+	}
+	if c.OAuth == nil {
+		t.Fatal("oauth is nil")
 	}
 }

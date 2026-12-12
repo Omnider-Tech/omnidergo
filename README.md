@@ -60,3 +60,18 @@ go test ./...
 | `contacts.upsert` | `PUT /contacts/update` |
 
 Auth: `Authorization: Bearer` + `X-API-Token`. Responses are native maps/dicts/objects.
+
+## OAuth (Authorization Code + PKCE S256)
+
+Empty API key is allowed for the OAuth bootstrap flow:
+
+```go
+client, _ := omnider.NewClient("", omnider.WithBaseURI("https://rest.omnider.com"))
+auth, _ := client.OAuth.CreateAuthorizationURL(omnider.AuthorizationURLParams{
+	ClientID:    "my-app",
+	RedirectURI: "https://app.example.com/oauth/callback",
+	Scopes:      []string{"contacts:list"},
+})
+tokens, _ := client.OAuth.ExchangeCode(context.Background(), omnider.ExchangeCodeParams{ /* ... */ })
+refreshed, _ := client.OAuth.Refresh(context.Background(), omnider.RefreshParams{ /* ... */ })
+```
