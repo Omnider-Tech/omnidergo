@@ -1,3 +1,3 @@
-module github.com/omnider/omnider-go
+module github.com/Omnider-Tech/omnidergo
 
 go 1.22

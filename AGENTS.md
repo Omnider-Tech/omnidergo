@@ -2,7 +2,7 @@
 
 ## Amaç
 
-Go module **`github.com/omnider/omnider-go`**: Omnider REST API client. Gateway / mikroservis entegrasyonları için.
+Go module **`github.com/Omnider-Tech/omnidergo`**: Omnider REST API client. Gateway / mikroservis entegrasyonları için.
 
 ## Bağımsızlık
 
@@ -13,7 +13,7 @@ Go module **`github.com/omnider/omnider-go`**: Omnider REST API client. Gateway 
 
 | | |
 |--|--|
-| Module | `github.com/omnider/omnider-go` |
+| Module | `github.com/Omnider-Tech/omnidergo` |
 | Go | `1.22+` |
 | HTTP | `net/http` (stdlib tercih) |
 | Package name | `omnider` |
