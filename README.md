@@ -9,7 +9,7 @@ Official Go SDK for the Omnider REST API.
 ## Install
 
 ```bash
-go get github.com/Omnider-Tech/omnidergo@latest
+go get github.com/omnider-tech/omnidergo@latest
 ```
 
 ## Quick start
@@ -21,7 +21,7 @@ import (
 	"fmt"
 	"os"
 
-	omnider "github.com/Omnider-Tech/omnidergo"
+	omnider "github.com/omnider-tech/omnidergo"
 )
 
 func main() {
@@ -43,8 +43,8 @@ go test ./...
 
 | Field | Value |
 |-------|-------|
-| Module | `github.com/Omnider-Tech/omnidergo` |
-| Import | `github.com/Omnider-Tech/omnidergo` |
+| Module | `github.com/omnider-tech/omnidergo` |
+| Import | `github.com/omnider-tech/omnidergo` |
 | License | MIT |
 
 ## Contacts
