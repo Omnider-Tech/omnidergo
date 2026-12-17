@@ -130,7 +130,7 @@ refreshed, _ := client.OAuth.Refresh(context.Background(), omnider.RefreshParams
 
 `campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
 
-`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`.
+`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`. `Ai` / `UpdateAi`, `Persona` / `UpdatePersona`, `AutoLabel` / `UpdateAutoLabel`, `SessionReminder` / `UpdateSessionReminder` → `GET|PATCH /channels/:id/ai`, `/ai/persona`, `/ai/auto-label`, `/ai/session-reminder`.
 
 `appointments.availability` / `create` / `retrieve` / `cancel` → `GET /appointments/availability`, `POST /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`.
 
